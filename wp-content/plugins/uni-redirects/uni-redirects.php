@@ -22,6 +22,20 @@ use Grepic\Uni\Redirects\Redirects;
 
 register_activation_hook( __FILE__, array( Redirects::class, 'install' ) );
 
+/*
+ * Also create the table when it is missing: activation hooks do not run when
+ * a site is moved with the plugin already on, or when the plugin is symlinked.
+ */
+add_action(
+	'plugins_loaded',
+	static function () {
+		if ( '1' !== get_option( 'uni_redirects_db' ) ) {
+			Redirects::install();
+			update_option( 'uni_redirects_db', '1', true );
+		}
+	}
+);
+
 /** Only 404s are checked, so redirects never override live content. */
 add_action(
 	'template_redirect',

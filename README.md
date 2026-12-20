@@ -110,6 +110,10 @@ CI (GitHub Actions) spouští lint na PHP 8.1–8.3, unit testy, integrační te
 
 ---
 
+## Designy
+
+Šablona má 4 designy se stejným HTML. Přepínají se ve WordPressu v Vzhled → Editor → Styly (výchozí je v theme.json, další v styles/). Barvy a písma odpovídají Next.js šabloně a každý design splňuje kontrast WCAG 2.1 AA (tests/unit/DesignsTest.php).
+
 ## English
 
 Modular starter for US university, college, school and community college websites. Every capability is its own plugin;
