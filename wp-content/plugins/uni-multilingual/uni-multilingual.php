@@ -60,6 +60,37 @@ add_filter(
 	}
 );
 
+/**
+ * REST API with Polylang: ?lang=xx lists only that language, and a listing
+ * without it shows the default language, so a headless front end (the Next.js
+ * template) never mixes translations. WPML filters the REST API by itself.
+ */
+add_action(
+	'rest_api_init',
+	static function () {
+		if ( ! function_exists( 'pll_languages_list' ) || ! function_exists( 'pll_default_language' ) ) {
+			return;
+		}
+		foreach ( array_merge( array( 'page' ), uni_multilingual_objects()[0] ) as $type ) {
+			add_filter(
+				"rest_{$type}_query",
+				static function ( $args, $request ) {
+					$lang  = sanitize_key( (string) $request->get_param( 'lang' ) );
+					$known = (array) pll_languages_list();
+					// The block editor (context=edit) and ?lang=all keep every language.
+					if ( 'all' === $lang || ( '' === $lang && 'edit' === $request->get_param( 'context' ) ) ) {
+						return $args;
+					}
+					$args['lang'] = in_array( $lang, $known, true ) ? $lang : (string) pll_default_language();
+					return $args;
+				},
+				10,
+				2
+			);
+		}
+	}
+);
+
 /** Field values that should be copied, not translated, when a translation is created. */
 add_filter(
 	'pll_copy_post_metas',
