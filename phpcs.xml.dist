@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<ruleset name="uni-site">
+	<description>WordPress coding standards for the uni-site plugins and theme.</description>
+	<file>wp-content</file>
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+	<rule ref="WordPress-Extra">
+		<exclude name="WordPress.Files.FileName"/>
+		<exclude name="Universal.Arrays.DisallowShortArraySyntax"/>
+		<exclude name="WordPress.NamingConventions.ValidVariableName"/>
+		<exclude name="Generic.Commenting.DocComment.MissingShort"/>
+		<exclude name="Squiz.Commenting"/>
+		<!-- Short ternary (?:) is fine on PHP 8.1+. -->
+		<exclude name="Universal.Operators.DisallowShortTernary"/>
+		<!-- Checker, Ical, Normalizer and Synonyms are plain PHP shared with the Drupal starter. -->
+		<exclude name="WordPress.WP.AlternativeFunctions.parse_url_parse_url"/>
+		<exclude name="WordPress.WP.AlternativeFunctions.strip_tags_strip_tags"/>
+		<!-- Listings (alerts, bids, maps) need every matching post. -->
+		<exclude name="WordPress.WP.PostsPerPage"/>
+	</rule>
+	<rule ref="WordPress.WP.Capabilities">
+		<properties>
+			<property name="custom_capabilities" type="array">
+				<element value="read_uni_portal"/>
+			</property>
+		</properties>
+	</rule>
+	<config name="minimum_wp_version" value="6.5"/>
+	<config name="testVersion" value="8.1-"/>
+</ruleset>

@@ -1,0 +1,24 @@
+{
+  "id": "online-programs",
+  "name": "Online programs and recruitment site",
+  "source": "US university and college website RFPs (see the private requirements matrix)",
+  "features": [
+    "uni-academics",
+    "uni-accessibility",
+    "uni-analytics",
+    "uni-audiences",
+    "uni-crm",
+    "uni-disclosures",
+    "uni-events",
+    "uni-faq",
+    "uni-forms",
+    "uni-news",
+    "uni-redirects",
+    "uni-search",
+    "uni-security",
+    "uni-seo",
+    "uni-stats",
+    "uni-testimonials"
+  ],
+  "notes": "Program finder, request-information form to Salesforce or Slate with campaign tracking, personas (adult, military, transfer, graduate), state authorization disclosures."
+}

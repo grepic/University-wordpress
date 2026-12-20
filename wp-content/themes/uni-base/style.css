@@ -1,0 +1,77 @@
+/*
+Theme Name: University Base
+Theme URI: https://github.com/grepic/university-wordpress
+Author: Grepic Corporation
+Description: Accessible block theme for universities and colleges (WCAG 2.1 AA colors, visible focus, skip link, readable type). Restyle per client through theme.json.
+Version: 0.1.0
+Requires at least: 6.5
+Requires PHP: 8.1
+License: GPL-2.0-or-later
+Text Domain: uni-base
+*/
+
+.uni-fields { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1.25rem; margin: 0 0 2rem; padding: 1rem 1.25rem; background: var(--wp--preset--color--surface); border-left: 4px solid var(--wp--preset--color--primary); }
+.uni-fields .uni-field { display: contents; }
+.uni-fields dt { font-weight: 700; }
+.uni-fields dd { margin: 0; }
+@media (max-width: 600px) { .uni-fields { grid-template-columns: 1fr; } .uni-fields dd { margin-bottom: .5rem; } }
+.uni-form .uni-field { margin: 0 0 1.25rem; display: flex; flex-direction: column; gap: .35rem; max-width: 40rem; }
+.uni-form input:not([type=checkbox]):not([type=radio]), .uni-form select, .uni-form textarea { font: inherit; padding: .6rem; border: 2px solid var(--wp--preset--color--contrast); border-radius: 4px; }
+.uni-form [aria-invalid=true] { border-color: var(--wp--preset--color--error); }
+.uni-field-error { color: var(--wp--preset--color--error); font-weight: 700; }
+.uni-error-summary { border: 4px solid var(--wp--preset--color--error); padding: 1rem 1.25rem; margin-bottom: 1.5rem; }
+.uni-error-summary a { color: var(--wp--preset--color--error); font-weight: 700; }
+.uni-optional { font-weight: 400; color: var(--wp--preset--color--muted); }
+.uni-meetings { width: 100%; border-collapse: collapse; }
+.uni-meetings th, .uni-meetings td { text-align: left; padding: .5rem; border-bottom: 1px solid var(--wp--preset--color--border); }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid var(--wp--preset--color--focus); outline-offset: 2px; }
+
+/* Share links, social profiles, translate button, slides, timeline, campaigns. */
+.uni-share ul, .uni-social ul, .uni-languages ul { display: flex; flex-wrap: wrap; gap: .75rem; list-style: none; padding: 0; margin: 0; }
+.uni-share { margin-top: 2rem; border-top: 1px solid var(--wp--preset--color--border); padding-top: 1rem; }
+.uni-share-title { font-size: 1rem; margin: 0 0 .5rem; }
+.uni-share a, .uni-social a { display: inline-block; min-height: 44px; line-height: 44px; }
+.uni-footer-extras { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); margin: 1.5rem 0; }
+.uni-translate-button, .uni-slides button { font: inherit; min-height: 44px; padding: .5rem 1rem; cursor: pointer; }
+.uni-slides ul { list-style: none; margin: 0; padding: 0; }
+.uni-slides:not(.is-enhanced) .uni-slides-controls { display: none; }
+.uni-slide img { width: 100%; height: auto; }
+.uni-timeline { list-style: none; padding: 0; border-left: 3px solid var(--wp--preset--color--border); }
+.uni-timeline li { padding: 0 0 1.5rem 1.25rem; }
+.uni-timeline-date { margin: 0; color: var(--wp--preset--color--muted); }
+progress { width: 100%; max-width: 30rem; height: 1rem; }
+
+/* Home tasks: big search, icon tiles, figures. Media, businesses, sponsors, request status, bookings. */
+.uni-home-search .wp-block-search__input { font-size: 1.25rem; padding: .9rem 1rem; }
+.uni-home-search .wp-block-search__label { font-size: 1.5rem; font-weight: 700; }
+.uni-quick-links ul, .uni-stats ul, .uni-gallery-grid, .uni-sponsors { list-style: none; margin: 1.5rem 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); }
+.uni-quick-links a { display: flex; flex-direction: column; align-items: center; gap: .5rem; min-height: 7.5rem; padding: 1rem .75rem; text-align: center; font-weight: 700; text-decoration: none; border: 2px solid var(--wp--preset--color--border); border-radius: 8px; color: var(--wp--preset--color--contrast); }
+.uni-quick-links a:hover { border-color: var(--wp--preset--color--primary); color: var(--wp--preset--color--primary); }
+.uni-quick-links .uni-icon { color: var(--wp--preset--color--primary); }
+.uni-stats li { text-align: center; padding: 1rem; background: var(--wp--preset--color--surface); }
+.uni-stat-value { display: block; font-size: 2.25rem; line-height: 1.1; color: var(--wp--preset--color--primary); }
+.uni-gallery-grid { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); }
+.uni-gallery-grid img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.uni-gallery-grid span { display: block; padding: .5rem 0; font-weight: 700; }
+.uni-sponsors { align-items: center; }
+.uni-sponsors img { max-height: 4rem; width: auto; }
+.uni-transcript { margin: 1.5rem 0; padding: 1rem; background: var(--wp--preset--color--surface); }
+.uni-request-result dl { display: grid; grid-template-columns: max-content 1fr; gap: .25rem 1rem; padding: 1rem 1.25rem; border-left: 4px solid var(--wp--preset--color--primary); background: var(--wp--preset--color--surface); }
+.uni-request-result dd { margin: 0; }
+.uni-hint { color: var(--wp--preset--color--muted); }
+.uni-availability ul { columns: 2 16rem; }
+
+.uni-audience-nav ul { list-style: none; padding: 0; margin: 0 0 1.5rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+.uni-audience-nav a { display: inline-block; padding: .4rem .8rem; border: 2px solid var(--wp--preset--color--primary); border-radius: 999px; text-decoration: none; }
+.uni-audience-nav a:hover, .uni-audience-nav a:focus { background: var(--wp--preset--color--primary); color: var(--wp--preset--color--primary-contrast); }
+.uni-program-finder { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: .75rem 1rem; align-items: end; padding: 1rem; background: var(--wp--preset--color--surface); }
+.uni-program-finder p { margin: 0; display: flex; flex-direction: column; gap: .3rem; }
+.uni-program-finder select, .uni-program-finder input { font: inherit; padding: .5rem; border: 2px solid var(--wp--preset--color--contrast); border-radius: 4px; }
+.uni-program-results { list-style: none; padding: 0; }
+.uni-program-results li { padding: .6rem 0; border-bottom: 1px solid var(--wp--preset--color--border); }
+.uni-meta { color: var(--wp--preset--color--muted); font-size: var(--wp--preset--font-size--small); }
+.uni-academic-calendar table { width: 100%; border-collapse: collapse; margin-bottom: 2rem; }
+.uni-academic-calendar th, .uni-academic-calendar td { text-align: left; padding: .5rem; border-bottom: 1px solid var(--wp--preset--color--border); }
+.uni-expert-topics ul, .uni-experts { list-style: none; padding: 0; }
+.uni-expert-topics ul { display: flex; flex-wrap: wrap; gap: .5rem; }
+.uni-expert-topics a[aria-current] { font-weight: 700; }

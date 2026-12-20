@@ -1,0 +1,8 @@
+{
+  "id": "full",
+  "name": "Everything",
+  "source": "Every feature asked for in past and current tenders",
+  "all": true,
+  "features": [],
+  "notes": "Switches every installed feature on; switch off what a project does not need."
+}

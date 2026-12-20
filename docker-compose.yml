@@ -1,0 +1,41 @@
+# Local development: docker compose up -d, then open http://localhost:8080
+# First run: docker compose run --rm cli wp core install --url=localhost:8080 --title="University Site" --admin_user=admin --admin_password=change-me --admin_email=you@example.com
+#            docker compose run --rm cli wp plugin activate uni-core && docker compose run --rm cli wp uni profile apply municipal-default
+services:
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: wordpress
+      MARIADB_ROOT_PASSWORD: root
+    volumes: [db:/var/lib/mysql]
+  wordpress:
+    image: wordpress:php8.3-apache
+    depends_on: [db]
+    ports: ['8080:80']
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - wp:/var/www/html
+      - ./wp-content/plugins:/var/www/html/wp-content/plugins
+      - ./wp-content/themes/uni-base:/var/www/html/wp-content/themes/uni-base
+  cli:
+    image: wordpress:cli-php8.3
+    depends_on: [db, wordpress]
+    user: '33:33'
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - wp:/var/www/html
+      - ./wp-content/plugins:/var/www/html/wp-content/plugins
+      - ./wp-content/themes/uni-base:/var/www/html/wp-content/themes/uni-base
+volumes:
+  db:
+  wp:
