@@ -18,9 +18,15 @@ defined( 'ABSPATH' ) || exit;
 
 /** uni_* content types and taxonomies registered by the active features. */
 function uni_multilingual_objects(): array {
-	$types = array_values( array_filter( get_post_types(), static fn( $t ) => str_starts_with( $t, 'uni_' ) && ! in_array( $t, array( 'uni_form_entry' ), true ) && is_post_type_viewable( $t ) ) );
-	$taxes = array_values( array_filter( get_taxonomies(), static fn( $t ) => str_starts_with( $t, 'uni_' ) ) );
-	return array( $types, $taxes );
+	// Read from the model, not from WordPress: Polylang asks before `init` registers the types and keeps its first answer.
+	$registry = \Grepic\UniCore\Registry::instance();
+	$types    = array();
+	foreach ( $registry->types() as $name => $t ) {
+		if ( false !== ( $t['public'] ?? true ) ) {
+			$types[] = $name;
+		}
+	}
+	return array( $types, array_keys( $registry->taxonomies() ) );
 }
 
 // Polylang: make every university type and taxonomy translatable.

@@ -12,7 +12,8 @@ final class Admin {
 	public const SLUG = 'uni-site';
 
 	public static function boot(): void {
-		add_action( 'admin_menu', array( self::class, 'menu' ) );
+		// Priority 1: the feature plugins add their screens under this menu.
+		add_action( 'admin_menu', array( self::class, 'menu' ), 1 );
 		add_action( 'admin_post_uni_toggle_feature', array( self::class, 'handle_toggle' ) );
 		add_action( 'admin_post_uni_apply_profile', array( self::class, 'handle_profile' ) );
 	}

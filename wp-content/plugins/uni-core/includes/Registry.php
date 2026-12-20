@@ -147,6 +147,9 @@ final class Registry {
 					'all_items'     => $label,
 				),
 				'public'        => $t['public'] ?? true,
+				// Internal types (forms, requests, notices…) are not public pages but staff still edit them.
+				'show_ui'       => $t['show_ui'] ?? true,
+				'show_in_menu'  => $t['show_in_menu'] ?? true,
 				'show_in_rest'  => true,
 				'has_archive'   => $t['archive'] ?? ( $t['slug'] ?? true ),
 				'hierarchical'  => $t['hierarchical'] ?? false,
@@ -188,6 +191,7 @@ final class Registry {
 					'singular_name' => $tax['singular'] ?? $label,
 				),
 				'public'            => $tax['public'] ?? true,
+				'show_ui'           => $tax['show_ui'] ?? true,
 				'hierarchical'      => $tax['hierarchical'] ?? true,
 				'show_in_rest'      => true,
 				'show_admin_column' => true,
