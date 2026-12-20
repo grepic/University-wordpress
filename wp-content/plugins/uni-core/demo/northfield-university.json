@@ -639,7 +639,7 @@
    "title": "Request information",
    "body": "",
    "fields": {
-    "spec": "text | First name | required\ntext | Last name | required\nemail | Email | required\ntel | Phone\nselect | Program | required | Biology, Business Administration, Nursing, Juris Doctor, Data Analytics, Not sure yet\nselect | Start term | Fall, Spring, Summer\nselect | I am a | required | Future first-year student, Transfer student, Graduate student, Adult learner, Parent or family member",
+    "spec": "text | First name | required\ntext | Last name | required\nemail | Email | required\ntel | Phone\nselect | Program | required | Biology, Business Administration, Nursing, Juris Doctor, Data Analytics, Not sure yet\nselect | Start term | optional | Fall, Spring, Summer\nselect | I am a | required | Future first-year student, Transfer student, Graduate student, Adult learner, Parent or family member",
     "recipients": "admissions@example.edu",
     "crm": true,
     "track": true
