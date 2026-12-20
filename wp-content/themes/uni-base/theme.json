@@ -118,17 +118,17 @@
 				{
 					"slug": "body",
 					"name": "Body",
-					"fontFamily": "\"Source Sans 3\", \"Segoe UI\", system-ui, sans-serif"
+					"fontFamily": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
 				},
 				{
 					"slug": "heading",
 					"name": "Headings",
-					"fontFamily": "Georgia, \"Iowan Old Style\", \"Times New Roman\", serif"
+					"fontFamily": "\"Newsreader\", Georgia, \"Times New Roman\", serif"
 				},
 				{
 					"slug": "system",
 					"name": "System",
-					"fontFamily": "\"Source Sans 3\", \"Segoe UI\", system-ui, sans-serif"
+					"fontFamily": "\"Inter\", system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
 				}
 			],
 			"fontSizes": [
@@ -163,7 +163,8 @@
 		},
 		"custom": {
 			"radius": "0",
-			"shadow": "none"
+			"shadow": "none",
+			"design": "institutional"
 		}
 	},
 	"styles": {

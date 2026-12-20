@@ -113,23 +113,24 @@
 				{
 					"slug": "body",
 					"name": "Body",
-					"fontFamily": "Inter, \"Segoe UI\", Roboto, system-ui, sans-serif"
+					"fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
 				},
 				{
 					"slug": "heading",
 					"name": "Headings",
-					"fontFamily": "Inter, \"Segoe UI\", Roboto, system-ui, sans-serif"
+					"fontFamily": "\"Space Grotesk\", system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
 				},
 				{
 					"slug": "system",
 					"name": "System",
-					"fontFamily": "Inter, \"Segoe UI\", Roboto, system-ui, sans-serif"
+					"fontFamily": "\"IBM Plex Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
 				}
 			]
 		},
 		"custom": {
 			"radius": "4px",
-			"shadow": "0 1px 3px rgba(13, 34, 51, .08)"
+			"shadow": "0 1px 3px rgba(13, 34, 51, .08)",
+			"design": "business-hub"
 		}
 	},
 	"styles": {

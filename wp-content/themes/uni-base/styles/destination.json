@@ -120,23 +120,24 @@
 				{
 					"slug": "body",
 					"name": "Body",
-					"fontFamily": "\"Avenir Next\", Avenir, \"Nunito Sans\", \"Segoe UI\", system-ui, sans-serif"
+					"fontFamily": "\"Outfit\", system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
 				},
 				{
 					"slug": "heading",
 					"name": "Headings",
-					"fontFamily": "\"Trebuchet MS\", \"Avenir Next\", system-ui, sans-serif"
+					"fontFamily": "\"Outfit\", system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
 				},
 				{
 					"slug": "system",
 					"name": "System",
-					"fontFamily": "\"Avenir Next\", Avenir, \"Nunito Sans\", \"Segoe UI\", system-ui, sans-serif"
+					"fontFamily": "\"Outfit\", system-ui, -apple-system, \"Segoe UI\", Roboto, Arial, sans-serif"
 				}
 			]
 		},
 		"custom": {
 			"radius": "14px",
-			"shadow": "0 6px 20px rgba(31, 77, 43, .08)"
+			"shadow": "0 6px 20px rgba(31, 77, 43, .08)",
+			"design": "destination"
 		}
 	},
 	"styles": {
