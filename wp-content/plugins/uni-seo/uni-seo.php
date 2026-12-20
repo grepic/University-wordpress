@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       University SEO
- * Description:       Meta descriptions, Open Graph, organization structured data (GovernmentOrganization) and noindex on search results; steps aside when Yoast or Rank Math is active.
+ * Description:       Automatic titles, descriptions, canonical links, Open Graph and X cards, a share image made from the title when a page has no picture, breadcrumbs and schema.org data per content type, a clean XML sitemap, and a "Search and sharing" box to override any of it. Steps aside when Yoast, Rank Math or The SEO Framework is active.
  * Version:           0.1.0
  * Requires at least: 6.5
  * Requires PHP:      8.1
@@ -15,6 +15,13 @@
  */
 
 defined( 'ABSPATH' ) || exit;
+
+require_once __DIR__ . '/includes/Meta.php';
+require_once __DIR__ . '/includes/ShareImage.php';
+require_once __DIR__ . '/includes/SeoBox.php';
+
+\Grepic\Uni\Seo\Meta::boot();
+\Grepic\Uni\Seo\SeoBox::boot();
 
 /** Settings: organization data used for structured data. */
 add_action(
@@ -104,37 +111,4 @@ add_filter(
 		);
 		return $graph;
 	}
-);
-
-/** Meta description and Open Graph, unless a full SEO plugin is active. */
-add_action(
-	'wp_head',
-	static function () {
-		if ( defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || class_exists( 'The_SEO_Framework\Load' ) ) {
-			return;
-		}
-		$title = wp_get_document_title();
-		$desc  = is_singular() ? wp_strip_all_tags( get_the_excerpt() ) : get_bloginfo( 'description' );
-		$desc  = mb_substr( trim( preg_replace( '/\s+/', ' ', $desc ) ), 0, 160 );
-		$url   = is_singular() ? get_permalink() : home_url( add_query_arg( array() ) );
-		$img   = is_singular() && has_post_thumbnail() ? get_the_post_thumbnail_url( null, 'large' ) : get_site_icon_url( 512 );
-		if ( $desc ) {
-			printf( "<meta name=\"description\" content=\"%s\">\n", esc_attr( $desc ) );
-		}
-		printf( "<meta property=\"og:type\" content=\"%s\">\n", is_singular() ? 'article' : 'website' );
-		printf( "<meta property=\"og:title\" content=\"%s\">\n", esc_attr( $title ) );
-		printf( "<meta property=\"og:site_name\" content=\"%s\">\n", esc_attr( get_bloginfo( 'name' ) ) );
-		printf( "<meta property=\"og:url\" content=\"%s\">\n", esc_url( $url ) );
-		if ( $desc ) {
-			printf( "<meta property=\"og:description\" content=\"%s\">\n", esc_attr( $desc ) );
-		}
-		if ( $img ) {
-			printf( "<meta property=\"og:image\" content=\"%s\">\n", esc_url( $img ) );
-		}
-		echo "<meta name=\"twitter:card\" content=\"summary_large_image\">\n";
-		if ( is_search() ) {
-			echo "<meta name=\"robots\" content=\"noindex, follow\">\n";
-		}
-	},
-	5
 );

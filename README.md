@@ -32,7 +32,9 @@ Weby měst a úřadů jsou v samostatném repozitáři Gov-wordpress.
 | uni-maps | Mapa Leaflet + textový seznam, vložení ArcGIS | |
 | uni-forms | Přístupné formuláře místo PDF, přílohy (fotky, PDF, Word do 10 MB, mimo veřejný web), souhrn chyb, antispam bez CAPTCHA, export CSV; žádosti občanů (311) posílá podle odpovědi na správný odbor, referenční číslo a stránka `/request-status` se stavem žádosti a e-mailem při změně, rezervace zařízení bez dvojí rezervace, limit míst pro registrace, návrhy akcí, firem a příběhů od veřejnosti jako koncept ke schválení, JSON API (i multipart se soubory) pro headless | |
 | uni-search | Vyhledávání přes všechny typy, synonyma, doporučené výsledky, JSON API pro chatbota, llms.txt se službami, odbory, FAQ a novinkami, přehled hledaných a nenalezených výrazů | |
-| uni-seo | Meta, Open Graph, CollegeOrUniversity a EducationalOccupationalProgram schema | |
+| uni-seo | Automatic titles, descriptions, canonical links, Open Graph and X cards, a share image made from the title, breadcrumbs and schema.org per content type, clean XML sitemap, a "Search and sharing" box to override; CollegeOrUniversity and EducationalOccupationalProgram schema | |
+| uni-media | Alt text, title and caption filled in on upload (photo data, page, file name, optional AI), Media → To check list for alt text and video captions | |
+| uni-performance | WebP or AVIF uploads, card and share image sizes, responsive sizes, caching headers, inlined small CSS, deferred scripts, no emoji scripts | |
 | uni-analytics | GA4 se souhlasem (Consent Mode v2), odchozí odkazy, stahování | |
 | uni-redirects | Přesměrování ze starého webu, import CSV, API pro headless frontend | |
 | uni-workflow | Role autor odboru / schvalovatel, e-mail ke schválení, revize obsahu, automatické stažení obsahu k datu | |

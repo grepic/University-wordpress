@@ -1,24 +1,26 @@
 {
-  "id": "research-center",
-  "name": "Research center or institute",
-  "source": "US university and college website RFPs (see the private requirements matrix)",
-  "features": [
-    "uni-academics",
-    "uni-accessibility",
-    "uni-analytics",
-    "uni-directory",
-    "uni-documents",
-    "uni-events",
-    "uni-forms",
-    "uni-gallery",
-    "uni-maps",
-    "uni-news",
-    "uni-newsletter",
-    "uni-redirects",
-    "uni-search",
-    "uni-security",
-    "uni-seo",
-    "uni-social"
-  ],
-  "notes": "Center pages, people and expertise, publications and reports, news, events, newsletter, media."
+	"id": "research-center",
+	"name": "Research center or institute",
+	"source": "US university and college website RFPs (see the private requirements matrix)",
+	"features": [
+		"uni-academics",
+		"uni-accessibility",
+		"uni-analytics",
+		"uni-directory",
+		"uni-documents",
+		"uni-events",
+		"uni-forms",
+		"uni-gallery",
+		"uni-maps",
+		"uni-news",
+		"uni-newsletter",
+		"uni-redirects",
+		"uni-search",
+		"uni-security",
+		"uni-seo",
+		"uni-performance",
+		"uni-media",
+		"uni-social"
+	],
+	"notes": "Center pages, people and expertise, publications and reports, news, events, newsletter, media."
 }
