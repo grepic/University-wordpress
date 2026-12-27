@@ -198,7 +198,7 @@ foreach ( array( 'get_previous_post_where', 'get_next_post_where' ) as $uni_port
 }
 
 /** Features that show single items by id (linked items, recommended results, subscriber mail) ask here first. */
-add_filter( 'uni_core_is_public', static fn( $public, $id ) => $public && ! Files::is_members_only( (int) $id ), 10, 2 );
+add_filter( 'uni_core_is_public', static fn( $is_public, $id ) => $is_public && ! Files::is_members_only( (int) $id ), 10, 2 );
 add_filter( 'uni_core_can_read', static fn( $can, $id ) => $can && ! uni_portal_is_closed( (int) $id ), 10, 2 );
 
 Files::boot();

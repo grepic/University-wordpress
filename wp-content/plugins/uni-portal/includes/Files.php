@@ -75,7 +75,7 @@ final class Files {
 	}
 
 	/** Flag or a file field changed. */
-	public static function on_meta( $meta_id, $post_id, $key, $value ): void {
+	public static function on_meta( $meta_id, $post_id, $key, $value ): void { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundBeforeLastUsed -- arguments of the WordPress hook.
 		$post = get_post( (int) $post_id );
 		if ( ! $post || ! in_array( $post->post_type, UNI_PORTAL_TYPES, true ) ) {
 			return;
@@ -87,7 +87,7 @@ final class Files {
 		}
 	}
 
-	public static function on_meta_deleted( $meta_ids, $post_id, $key ): void {
+	public static function on_meta_deleted( $meta_ids, $post_id, $key ): void { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundBeforeLastUsed -- arguments of the WordPress hook.
 		if ( self::META === $key && in_array( get_post_type( (int) $post_id ), UNI_PORTAL_TYPES, true ) ) {
 			self::release_item( (int) $post_id );
 		}
@@ -236,7 +236,7 @@ final class Files {
 		if ( isset( self::$uploading[ $file ] ) ) {
 			return;
 		}
-		if ( $item && ! in_array( (string) $item, get_post_meta( $file, self::ITEMS ), true ) ) {
+		if ( $item && ! in_array( (string) $item, get_post_meta( $file, self::ITEMS, false ), true ) ) {
 			add_post_meta( $file, self::ITEMS, (string) $item );
 		}
 		update_post_meta( $file, self::META, '1' );
@@ -258,7 +258,7 @@ final class Files {
 		foreach ( $files as $file ) {
 			delete_post_meta( $file, self::ITEMS, (string) $item );
 			// Another item that is still members-only keeps the file closed.
-			if ( ! get_post_meta( $file, self::ITEMS ) ) {
+			if ( ! get_post_meta( $file, self::ITEMS, false ) ) {
 				delete_post_meta( $file, self::META );
 				self::move( $file, false );
 			}
@@ -310,8 +310,10 @@ final class Files {
 		}
 		$stem = '' !== (string) $ext ? substr( $name, 0, -strlen( $ext ) ) : $name;
 		$try  = $stem;
-		for ( $i = 1; isset( $used[ strtolower( $try ) ] ) || ( $i > 1 && file_exists( $dir . '/' . $try . $ext ) ); $i++ ) {
-			$try = $stem . '-' . ( $i + 1 );
+		$i    = 1;
+		while ( isset( $used[ strtolower( $try ) ] ) || ( $i > 1 && file_exists( $dir . '/' . $try . $ext ) ) ) {
+			++$i;
+			$try = $stem . '-' . $i;
 		}
 		return $try . $ext;
 	}
@@ -319,6 +321,7 @@ final class Files {
 	/** The closed folder: not served by Apache or IIS, and with a name nobody can guess for other servers. */
 	public static function dir(): string {
 		static $ready = array();
+
 		$name = (string) get_option( 'uni_portal_dir' );
 		if ( '' === $name ) {
 			$name = 'uni-portal-' . strtolower( wp_generate_password( 24, false ) );
