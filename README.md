@@ -38,7 +38,7 @@ Weby měst a úřadů jsou v samostatném repozitáři Gov-wordpress.
 | uni-analytics | GA4 se souhlasem (Consent Mode v2), odchozí odkazy, stahování | |
 | uni-redirects | Přesměrování ze starého webu, import CSV, API pro headless frontend | |
 | uni-workflow | Role autor odboru / schvalovatel, e-mail ke schválení, revize obsahu, automatické stažení obsahu k datu | |
-| uni-portal | Obsah jen pro členy (portál rady, partneři) | |
+| uni-portal | Obsah jen pro členy (portál rady, partneři) včetně jeho souborů: soubory se přesunou do zavřené složky a otevřou se jen po přihlášení, bez nastavení serveru; soubor, který používá i veřejná stránka, zůstane veřejný | |
 | uni-newsletter | Odběr novinek s tématy, potvrzením e-mailem, odhlášením jedním klikem, exportem CSV a webhookem do GovDelivery/Mailchimpu; „Notify me“: po zveřejnění novinky, akce, zasedání nebo výstrahy pošle e-mail odběratelům tématu nebo předá zprávu nástroji pro SMS | |
 | uni-multilingual | Překlady všech typů obsahu přes Polylang nebo WPML, přepínač jazyků, tlačítko Google Translate pro další jazyky (načte se až po kliknutí) | |
 | uni-sso | Přihlášení zaměstnanců: OpenID Connect (Entra ID, Okta, Google) s PKCE, nebo Shibboleth / SAML / CAS přes webový server (mod_shib, mod_auth_mellon, mod_auth_cas); povolené domény, mapování skupin na role | |

@@ -44,7 +44,7 @@ add_action(
 function uni_search_best_bets( string $query ): array {
 	$map = Synonyms::parse_best_bets( (string) get_option( 'uni_search_best_bets', '' ) );
 	$ids = $map[ Synonyms::normalize( $query ) ] ?? array();
-	return array_values( array_filter( array_map( 'get_post', $ids ), static fn( $p ) => $p && 'publish' === $p->post_status ) );
+	return array_values( array_filter( array_map( 'get_post', $ids ), static fn( $p ) => $p && 'publish' === $p->post_status && apply_filters( 'uni_core_can_read', true, $p->ID ) ) );
 }
 
 add_action(

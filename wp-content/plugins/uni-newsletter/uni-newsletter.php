@@ -392,7 +392,7 @@ add_action(
 add_action(
 	'transition_post_status',
 	static function ( $new_status, $old_status, WP_Post $post ) {
-		if ( 'publish' !== $new_status || 'publish' === $old_status || get_post_meta( $post->ID, '_uni_notified', true ) ) {
+		if ( 'publish' !== $new_status || 'publish' === $old_status || get_post_meta( $post->ID, '_uni_notified', true ) || ! apply_filters( 'uni_core_is_public', true, $post->ID ) ) {
 			return;
 		}
 		$s      = uni_newsletter_settings();
@@ -436,7 +436,7 @@ add_action(
 	static function ( $post_id, $topic ) {
 		global $wpdb;
 		$post = get_post( (int) $post_id );
-		if ( ! $post || 'publish' !== $post->post_status ) {
+		if ( ! $post || 'publish' !== $post->post_status || ! apply_filters( 'uni_core_is_public', true, $post->ID ) ) {
 			return;
 		}
 		$rows = $wpdb->get_results( $wpdb->prepare( "SELECT email, lists FROM %i WHERE status = 'confirmed'", uni_newsletter_table() ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery

@@ -67,7 +67,7 @@ final class FieldDisplay {
 				return esc_html( $f['options'][ $raw ] ?? $raw );
 			case 'attachment':
 				$url = wp_get_attachment_url( (int) $raw );
-				if ( ! $url ) {
+				if ( ! $url || ! apply_filters( 'uni_core_can_read', true, (int) $raw ) ) {
 					return '';
 				}
 				$file = get_attached_file( (int) $raw );
@@ -77,7 +77,7 @@ final class FieldDisplay {
 				return sprintf( '<a href="%s">%s</a> <span class="uni-file-meta">(%s%s)</span>', esc_url( $url ), esc_html( get_the_title( (int) $raw ) ), esc_html( $ext ), $size ? ', ' . esc_html( $size ) : '' );
 			case 'post':
 				$p = get_post( (int) $raw );
-				return $p && 'publish' === $p->post_status ? sprintf( '<a href="%s">%s</a>', esc_url( get_permalink( $p ) ), esc_html( get_the_title( $p ) ) ) : '';
+				return $p && 'publish' === $p->post_status && apply_filters( 'uni_core_can_read', true, $p->ID ) ? sprintf( '<a href="%s">%s</a>', esc_url( get_permalink( $p ) ), esc_html( get_the_title( $p ) ) ) : '';
 			case 'textarea':
 				return nl2br( esc_html( $raw ) );
 			default:
